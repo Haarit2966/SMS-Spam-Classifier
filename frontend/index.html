@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Shield - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                SMS Spam Shield
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="classifier.html">Classifier</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>SMS Spam Classifier</h1>
+                <p>A machine learning-powered spam detection system that protects you from unwanted messages.</p>
+                <div class="hero-buttons">
+                    <a href="classifier.html" class="btn btn-primary">Try Classifier</a>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="metrics-section container">
+            <div class="metric-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>97.1%</h3>
+                <p>Accuracy</p>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-crosshairs"></i>
+                <h3>100%</h3>
+                <p>Precision (MNB Model)</p>
+            </div>
+            <div class="metric-card">
+                <i class="fas fa-users"></i>
+                <h3>5,169</h3>
+                <p>Messages Analyzed</p>
+            </div>
+        </section>
+
+        <section class="features-section container">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Advanced Detection</h3>
+                    <p>Powered by Naive Bayes algorithm with TF-IDF vectorization for accurate spam detection.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Real-time Analysis</h3>
+                    <p>Get instant predictions with confidence scores for any SMS message you test.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>High Accuracy</h3>
+                    <p>Trained on a comprehensive dataset with 97.1% accuracy in spam classification.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

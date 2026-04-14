@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Shield - Classifier</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                SMS Spam Shield
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="classifier.html" class="active">Classifier</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="classifier-section container">
+            <h1>SMS Spam Classifier</h1>
+            <p class="subtitle">Enter any SMS message to check if it's spam or legitimate</p>
+
+            <div class="card text-center">
+                <div class="form-group">
+                    <label for="smsMessage">Enter SMS Message</label>
+                    <textarea id="smsMessage" placeholder="Type or paste your SMS message here..."></textarea>
+                </div>
+                <div class="classifier-controls">
+                    <button class="btn btn-secondary" id="loadSpam">Load Spam Sample</button>
+                    <button class="btn btn-secondary" id="loadHam">Load Ham Sample</button>
+                    <button class="btn btn-secondary" id="resetForm">Reset</button>
+                </div>
+                <button class="btn btn-primary mt-40" id="analyzeMessage">
+                    <i class="fas fa-search"></i> Analyze Message
+                </button>
+
+                <div class="result-section" id="classificationResult"></div>
+            </div>
+
+            <div class="how-it-works-section">
+                <h2><i class="fas fa-microscope"></i> How It Works</h2>
+                <ul>
+                    <li>The text is cleaned, tokenized, and stemmed.</li>
+                    <li>TF-IDF (Term Frequency-Inverse Document Frequency) converts text to numerical features.</li>
+                    <li>A trained Multinomial Naive Bayes model calculates the probability of the message being spam.</li>
+                    <li>You get a real-time prediction with a confidence score.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Element Selection ---
+            const smsMessageInput = document.getElementById('smsMessage');
+            const loadSpamBtn = document.getElementById('loadSpam');
+            const loadHamBtn = document.getElementById('loadHam');
+            const resetFormBtn = document.getElementById('resetForm');
+            const analyzeMessageBtn = document.getElementById('analyzeMessage');
+            const classificationResultDiv = document.getElementById('classificationResult');
+            
+            const backendUrl = 'http://127.0.0.1:5000/predict';
+
+            // --- Sample Messages ---
+            const spamSample = "WINNER! You have been selected for a £1000 prize! To claim, text WIN to 80080. T&Cs apply. STOP to opt out.";
+            const hamSample = "Hey, are we still on for dinner tonight at 7 PM? Let me know if you're running late.";
+
+            // --- Event Listeners for Buttons ---
+            loadSpamBtn.addEventListener('click', () => {
+                smsMessageInput.value = spamSample;
+                clearResult();
+            });
+
+            loadHamBtn.addEventListener('click', () => {
+                smsMessageInput.value = hamSample;
+                clearResult();
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                smsMessageInput.value = '';
+                clearResult();
+            });
+
+            analyzeMessageBtn.addEventListener('click', analyzeMessage);
+
+            // --- Helper Functions ---
+            function clearResult() {
+                classificationResultDiv.innerHTML = '';
+                classificationResultDiv.className = 'result-section'; // Resets class and hides it
+            }
+
+            function setResult(message, type) {
+                classificationResultDiv.innerHTML = message;
+                classificationResultDiv.className = `result-section ${type}`; // e.g., 'spam', 'ham', 'loading', 'error'
+            }
+
+            // --- Main Fetch Function ---
+            async function analyzeMessage() {
+                const message = smsMessageInput.value.trim();
+                if (message === '') {
+                    setResult('Please enter a message to analyze.', 'error');
+                    return;
+                }
+
+                // Set loading state
+                setResult('<i class="fas fa-spinner fa-spin"></i> Analyzing...', 'loading');
+                analyzeMessageBtn.disabled = true;
+                analyzeMessageBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+
+                try {
+                    const response = await fetch(backendUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ message: message }),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    // Display the result
+                    const resultType = data.is_spam ? 'spam' : 'ham';
+                    const resultIcon = data.is_spam ? '<i class="fas fa-exclamation-triangle"></i>' : '<i class="fas fa-check-circle"></i>';
+                    
+                    setResult(
+                        `${resultIcon} This message is classified as: <strong style="font-size: 1.3em;">${data.prediction}</strong> (Confidence: ${data.confidence})`,
+                        resultType
+                    );
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    setResult('<i class="fas fa-times-circle"></i> Error connecting to the model. Please ensure the backend server is running.', 'error');
+                } finally {
+                    // Re-enable button
+                    analyzeMessageBtn.disabled = false;
+                    analyzeMessageBtn.innerHTML = '<i class="fas fa-search"></i> Analyze Message';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

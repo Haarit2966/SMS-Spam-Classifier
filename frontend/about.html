@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Spam Shield - About</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                SMS Spam Shield
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="classifier.html">Classifier</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-header">
+            <div class="container">
+                <h1>About SMS Spam Shield</h1>
+                <p>Learn about the performance and methodology behind our robust SMS spam detection system.</p>
+            </div>
+        </section>
+
+        <section class="about-section container">
+            <div class="section-card mb-30">
+                <h3><i class="fas fa-chart-line"></i> Performance Metrics (Multinomial Naive Bayes)</h3>
+                <p class="mb-30">Based on an 80/20 train-test split of the dataset. Precision is prioritized to minimize false positives (marking real messages as spam).</p>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <span>Accuracy</span>
+                        <div class="progress-bar-container"><div class="progress-bar" style="width: 97.1%;"></div></div>
+                        <span>97.1%</span>
+                    </div>
+                    <div class="performance-item">
+                        <span>Precision</span>
+                        <div class="progress-bar-container"><div class="progress-bar" style="width: 100%;"></div></div>
+                        <span>100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card mb-30">
+                <h3><i class="fas fa-clipboard-list"></i> Methodology</h3>
+                <div class="methodology-grid">
+                    <div class="methodology-item">
+                        <h4><i class="fas fa-database"></i> 1. Dataset</h4>
+                        <ul>
+                            <li>SMS Spam Collection Dataset</li>
+                            <li>5,169 total messages (after cleaning)</li>
+                            <li>4,516 ham messages (87.4%)</li>
+                            <li>653 spam messages (12.6%)</li>
+                        </ul>
+                    </div>
+                    <div class="methodology-item">
+                        <h4><i class="fas fa-magic"></i> 2. Preprocessing</h4>
+                        <ul>
+                            <li>Lowercase conversion</li>
+                            <li>Tokenization (splitting text into words)</li>
+                            <li>Removal of non-alphanumeric characters</li>
+                            <li>Removal of stop words and punctuation</li>
+                            <li>Stemming (reducing words to their root)</li>
+                        </ul>
+                    </div>
+                    <div class="methodology-item">
+                        <h4><i class="fas fa-sitemap"></i> 3. Model Architecture</h4>
+                        <ul>
+                            <li>Vectorization: TF-IDF (max 3000 features)</li>
+                            <li>Classifier: Multinomial Naive Bayes (MNB)</li>
+                            <li>MNB is highly effective and fast for text classification tasks.</li>
+                        </ul>
+                    </div>
+                    <div class="methodology-item">
+                        <h4><i class="fas fa-tasks"></i> 4. Evaluation</h4>
+                        <ul>
+                            <li>Data was split into 80% for training and 20% for testing.</li>
+                            <li>The MNB model was chosen for its perfect 100% precision on the test set.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
